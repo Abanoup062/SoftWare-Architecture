@@ -1,8 +1,13 @@
+require('dotenv').config();
 const { createClient } = require('@supabase/supabase-js');
 
-// Supabase credentials
-const supabaseUrl = 'https://ogtmyyohrjrwsbtgupwe.supabase.co';
-const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9ndG15eW9ocmpyd3NidGd1cHdlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDEyMDMzNDMsImV4cCI6MjA1Njc3OTM0M30.2RM1LY0_Wm41IFJaX9I-dI40s_eb0ekJkz4fN4_CjL4';
+// Supabase credentials (loaded from .env, see .env.example)
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_KEY;
+
+if (!supabaseUrl || !supabaseKey) {
+  throw new Error('Missing SUPABASE_URL or SUPABASE_KEY. Copy .env.example to .env and fill it in.');
+}
 const supabase = createClient(supabaseUrl, supabaseKey);
 
 // Fetch all notes
